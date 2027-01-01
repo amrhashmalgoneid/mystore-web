@@ -33,7 +33,28 @@
             <div id="products-grid" class="products-grid"></div>
         </section>
     </main>
+    <section id="about" class="about-section">
+        <h2>عن MyStore</h2>
+        <p>نوفر جميع قطع الغيار الأصلية لمختلف أنواع السيارات بضمان شامل.</p>
+    </section>
 
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2027 MyStore</p>
+    </footer>
+
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>سلة التسوق</h3>
+                <button id="close-cart">&times;</button>
+            </div>
+            <ul id="cart-items"></ul>
+            <div class="cart-total">
+                الإجمالي: <span id="cart-total">0</span> ريال
+            </div>
+            <button id="checkout-btn" class="btn">إتمام الطلب</button>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
