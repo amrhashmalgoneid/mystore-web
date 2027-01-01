@@ -26,3 +26,50 @@ function renderProducts(filter = "all") {
 }
 
 renderProducts();
+let cart = [];
+
+const filterBtns = document.querySelectorAll(".filter-btn");
+filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.category);
+    });
+});
+
+function addToCart(id) {
+    cart.push(products.find(p => p.id === id));
+    updateCartUI();
+}
+
+function updateCartUI() {
+    document.getElementById("cart-count").textContent = cart.length;
+    const cartItems = document.getElementById("cart-items");
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price;
+        const li = document.createElement("li");
+        li.innerHTML = `${item.name} - ${item.price.toLocaleString()} ريال <button onclick="removeFromCart(${index})">حذف</button>`;
+        cartItems.appendChild(li);
+    });
+
+    document.getElementById("cart-total").textContent = total.toLocaleString();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+const cartModal = document.getElementById("cart-modal");
+document.getElementById("cart-btn").addEventListener("click", () => cartModal.classList.remove("hidden"));
+document.getElementById("close-cart").addEventListener("click", () => cartModal.classList.add("hidden"));
+document.getElementById("checkout-btn").addEventListener("click", () => {
+    if (cart.length === 0) return alert("السلة فارغة!");
+    alert("تم استلام طلبك بنجاح! شكراً لتسوقك من MyStore.");
+    cart = [];
+    updateCartUI();
+    cartModal.classList.add("hidden");
+});
